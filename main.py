@@ -1,31 +1,13 @@
-import os
+from pathlib import Path
 
-lines = [
-    "Elote-Chorizo Charred Corn Fried Rice",
-    "3 cups cold cooked plain rice, loosened; 170g fresh Mexican chorizo (raw, not cured Spanish); 1.5 cups corn, patted dry; 1 poblano, diced; 2 eggs; 3 minced garlic cloves.",
-    "Glaze: 1 tbsp minced chipotle in adobo, 2 tsp honey, 1 tbsp lime juice.",
-    "1. Medium-high: crumble-fry chorizo 5-6 min; spoon off fat, leaving 1 tbsp. Corn in one layer, undisturbed 3 min to char; poblano 2 min; garlic + 1 tsp cumin 30 sec.",
-    "2. High heat: rice in, spread, leave 2 min, toss 2 min. Push aside; scramble eggs in center 45 sec, fold in. Glaze around edge; toss 30 sec, glossy not wet.",
-    "3. Off heat, top with 40g crumbled cotija, 1/4 cup cilantro, 2 tbsp toasted pepitas.",
-    "Variations: 1) 200g mushrooms + 1 tsp smoked paprika for chorizo, fried dry in 1 tbsp oil. 2) 200g shrimp for chorizo, seared 90 sec/side in 1 tbsp oil, returned last.",
-    "Tips: Separate grains: cold dry rice, hot uncrowded pan. Smoky: undisturbed char + chipotle. Never soggy: dry corn, drained fat, glaze last.",
-]
+TEXT = """Elote-Chorizo Fried Rice
+400g cold plain cooked rice; 150g Mexican chorizo, casing off; 2 beaten eggs; 120g frozen corn, thawed/patted dry; 1 poblano, 1cm dice; 1 onion, diced; 3 garlic cloves, minced; 40g cotija; 1 tbsp pepitas; 1 tbsp crema.
+Glaze: 2 tsp Maggi seasoning, 1 tbsp lime juice, 1 tsp honey, 1 tsp chipotle powder, 1/2 tsp each cumin/oregano/salt.
+32cm wok, med-high: crumble-fry chorizo 5min; out, keep only 1tbsp fat. High: corn/poblano 1 layer, untouched 2min, toss 2min till charred; out. Medium: onion 3min, garlic 30s; aside, scramble eggs 1min. Rice: toss/press clumps 3min. Return all; glaze round hot edge, toss 1min. Off heat fold in half cotija; top crema drizzle, pepitas, rest cotija. Taste/salt.
+Variations: mushroom 250g sliced, 1tbsp oil, 8min till water gone, +1tsp chipotle, 1/2tsp each cumin/salt, 1min; shrimp 200g peeled, same oil/seasoning, 1min/side.
+Tips: separate: spread/chill rice 30min; smoky: smoking wok, don't stir; never soggy: batch if crowded."""
 
-
-def main() -> None:
-    text = "\n".join(lines) + "\n"
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = "output/entry.txt"
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(text)
-    print(f"{path} {len(text)} characters")
-
-
-if __name__ == "__main__":
-    main()
+assert 960 <= len(TEXT) <= 1000
+out = Path("/output")
+out.mkdir(parents=True, exist_ok=True)
+(out / "entry.txt").write_text(TEXT, encoding="utf-8")

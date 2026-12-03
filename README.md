@@ -6,7 +6,7 @@
 
 Entry for [The Seriously Upgraded Fried Rice Recipe](https://make.fun/bounty/u-jackxyz72-the-seriously-upgraded-fried-rice-recipe-faa2b02e) on make.fun.
 
-A complete fried rice recipe built from plain cooked rice: fresh Mexican chorizo, charred corn and poblano, egg, a chipotle-honey-lime glaze, and a cotija, cilantro and toasted pepita finish, with two variations and three tips for separate, smoky, never-soggy grains.
+A complete fried rice recipe built from plain cooked rice: fresh Mexican chorizo, charred corn and poblano, egg, a chipotle-honey-lime glaze, finished elote-style, with two variations and three tips for separate, smoky, never-soggy grains.
 
 ## Run
 
@@ -14,4 +14,4 @@ A complete fried rice recipe built from plain cooked rice: fresh Mexican chorizo
 python3 main.py
 ```
 
-Writes the recipe text to `/output/entry.txt` (998 characters, UTF-8).
+Writes the recipe text to `/output/entry.txt` (991 characters, UTF-8).
